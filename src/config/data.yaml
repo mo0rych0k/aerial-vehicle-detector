@@ -1,0 +1,25 @@
+output_dir: ../../data/frames
+manifest_path: ../../data/frames/manifest.csv
+jpeg_quality: 95
+
+videos:
+  - video_id: "3405804"
+    path: ../../data/raw_videos/train/3405804-uhd_3840_2160_30fps.mp4
+    split: train
+    target_fps: 1.0
+  - video_id: "5382494"
+    path: ../../data/raw_videos/train/5382494-uhd_3840_2160_24fps.mp4
+    split: train
+    target_fps: 1.5
+  - video_id: "8968356"
+    path: ../../data/raw_videos/train/8968356-hd_1920_1080_30fps.mp4
+    split: train
+    target_fps: 2.0
+  - video_id: "8457857"
+    path: ../../data/raw_videos/val/8457857-uhd_3840_2160_24fps.mp4
+    split: val
+    target_fps: 2.0
+  - video_id: "15071508"
+    path: ../../data/raw_videos/eval/15071508_2160_3840_60fps.mp4
+    split: eval
+    target_fps: 2.0

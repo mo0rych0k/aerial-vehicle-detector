@@ -1,0 +1,31 @@
+{
+  "n_frames": 62,
+  "duration_sec": 31.0,
+  "conf": 0.15,
+  "bands": {
+    "0-200m": {
+      "tp": 143,
+      "fp": 60,
+      "fn": 1073,
+      "gt_total": 1216,
+      "detection_rate": 0.11759868421052631,
+      "precision": 0.7044334975369458,
+      "false_alarms_per_min": 116.12903225806451,
+      "false_alarms_per_min_pdf_formula": 58.064516129032256,
+      "ttff_sec": 0.0,
+      "map50": 0.21741487659415334
+    },
+    "200-400m": {
+      "tp": 132,
+      "fp": 144,
+      "fn": 885,
+      "gt_total": 1017,
+      "detection_rate": 0.12979351032448377,
+      "precision": 0.4782608695652174,
+      "false_alarms_per_min": 278.7096774193548,
+      "false_alarms_per_min_pdf_formula": 139.3548387096774,
+      "ttff_sec": 0.0,
+      "map50": 0.17061801054840836
+    }
+  }
+}

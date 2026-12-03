@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Heavy raw & intermediate dataset files (do not push Pexels videos or extracted frames)
+data/raw_videos/
+data/frames/
+data/tiles/
+data/cache/
+data/yolo_dataset/
+
+# Training logs & large pretrained labeling models
+runs/
+*.ckpt
+weights/pretrained/
+
+# Env secrets
+.env

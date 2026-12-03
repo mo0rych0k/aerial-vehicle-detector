@@ -1,0 +1,31 @@
+nc: 1
+scales:
+  # [depth_multiple, width_multiple, max_channels] matches YOLO11n so backbone 0..6 loads COCO weights directly.
+  # Total: 493,083 params (< 500,000) with P2/4, P3/8, P4/16 heads.
+  n: [0.50, 0.25, 1024]
+
+backbone:
+  - [-1, 1, Conv, [64, 3, 2]]          # 0-P1/2
+  - [-1, 1, Conv, [128, 3, 2]]         # 1-P2/4
+  - [-1, 2, C3k2, [256, False, 0.25]]  # 2
+  - [-1, 1, Conv, [256, 3, 2]]         # 3-P3/8
+  - [-1, 2, C3k2, [512, False, 0.25]]  # 4
+  - [-1, 1, Conv, [512, 3, 2]]         # 5-P4/16
+  - [-1, 2, C3k2, [512, True]]         # 6
+
+head:
+  - [-1, 1, Conv, [96, 1, 1]]          # 7 reduce P4
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]
+  - [[-1, 4], 1, Concat, [1]]          # 9 cat P3
+  - [-1, 1, Conv, [96, 1, 1]]          # 10 reduce P3
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]
+  - [[-1, 2], 1, Concat, [1]]          # 12 cat P2
+  - [-1, 1, C3k2, [64, False, 0.25]]   # 13 (P2/4-tiny)
+  - [-1, 1, Conv, [96, 3, 2]]
+  - [[-1, 10], 1, Concat, [1]]         # 15 cat P3
+  - [-1, 1, C3k2, [96, False, 0.25]]   # 16 (P3/8-small)
+  - [-1, 1, Conv, [96, 3, 2]]
+  - [[-1, 7], 1, Concat, [1]]          # 18 cat P4
+  - [-1, 1, C3k2, [96, False, 0.25]]   # 19 (P4/16-medium)
+
+  - [[13, 16, 19], 1, Detect, [nc]]    # Detect(P2, P3, P4)
