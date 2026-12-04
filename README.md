@@ -93,7 +93,9 @@ No ready-made aerial datasets (`VisDrone`, `AU-AIR`, `UAVDT`, etc.) were used. F
 | :---: | :---: | :---: | :---: |
 | ![t0](outputs/eval_frames/15071508_f000000_compare.jpg) | ![t10](outputs/eval_frames/15071508_f000600_compare.jpg) | ![t20](outputs/eval_frames/15071508_f001229_compare.jpg) | ![t30](outputs/eval_frames/15071508_f001829_compare.jpg) |
 
-- Full inference video: [`outputs/eval_demo.mp4`](outputs/eval_demo.mp4).
+- **Full inference video (`eval_demo.mp4`, `17 MB`):** [`outputs/eval_demo.mp4`](outputs/eval_demo.mp4) (2.5x GIF preview below, green = `0–200 m`, orange = `200–400 m`):
+
+<img src="outputs/eval_demo.gif" width="240" alt="Eval demo preview (2.5x speed)" />
 
 ---
 
